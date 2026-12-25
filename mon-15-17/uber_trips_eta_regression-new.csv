@@ -1,0 +1,2 @@
+trip_id,city,uber_service,pickup_latitude,pickup_longitude,dropoff_latitude,dropoff_longitude,haversine_distance_km,trip_distance_km,pickup_hour,pickup_day_of_week,is_weekend,is_rush_hour,pickup_zone_type,dropoff_zone_type,traffic_congestion_level,weather_condition,temperature_c,estimated_traffic_signals,road_construction,toll_road,passenger_count,driver_rating,driver_experience_years,driver_distance_to_pickup_km,pickup_curb_wait_time_min
+Angeles,UberX,34.0297,-118.4444,34.0304,-118.4543,0.91,1.18,16,Thursday,0,1,Suburban,Suburban,High,Clear,10.8,2,1,0,3,4.91,1.4,1.13,1.49

@@ -1,0 +1,114 @@
+{
+  "kind": "catboost",
+  "report": {
+    "source": "uber_trips_eta_regression.csv",
+    "n": 10000,
+    "seed": 42,
+    "split": {
+      "train": 7000,
+      "validation": 1000,
+      "calibration": 1000,
+      "test": 1000
+    },
+    "model": "CatBoost (depth=5)",
+    "features": [
+      "city",
+      "pickup_zone_type",
+      "dropoff_zone_type",
+      "traffic_congestion_level",
+      "weather_condition",
+      "trip_distance_km",
+      "estimated_traffic_signals",
+      "is_rush_hour",
+      "road_construction",
+      "toll_road"
+    ],
+    "validation": [
+      {
+        "model": "Distance-only linear baseline",
+        "mae": 6.388706725298951,
+        "rmse": 9.598378567157013,
+        "r2": 0.772300503181966,
+        "mape_pct": 38.222368035414,
+        "within_3_min_pct": 32.800000000000004,
+        "within_5_min_pct": 60.0
+      },
+      {
+        "model": "Ridge with route interactions (alpha=1)",
+        "mae": 1.5977740132168865,
+        "rmse": 2.2636387744312323,
+        "r2": 0.9873357180696659,
+        "mape_pct": 10.011169439139355,
+        "within_3_min_pct": 86.4,
+        "within_5_min_pct": 96.5
+      },
+      {
+        "model": "Ridge with route interactions (alpha=10)",
+        "mae": 1.5972038268852644,
+        "rmse": 2.2629109410675547,
+        "r2": 0.9873438607160628,
+        "mape_pct": 9.993212115605644,
+        "within_3_min_pct": 86.5,
+        "within_5_min_pct": 96.5
+      },
+      {
+        "model": "Ridge with route interactions (alpha=100)",
+        "mae": 1.6072180253303219,
+        "rmse": 2.27621001850708,
+        "r2": 0.9871946638872777,
+        "mape_pct": 10.02364360296217,
+        "within_3_min_pct": 86.9,
+        "within_5_min_pct": 96.2
+      },
+      {
+        "model": "CatBoost (depth=5)",
+        "mae": 1.535712407225118,
+        "rmse": 2.2138496063610567,
+        "r2": 0.9878866978460389,
+        "mape_pct": 9.271297016892573,
+        "within_3_min_pct": 86.3,
+        "within_5_min_pct": 96.39999999999999
+      },
+      {
+        "model": "CatBoost (depth=7)",
+        "mae": 1.5438663769716903,
+        "rmse": 2.320942157680361,
+        "r2": 0.9866864168346722,
+        "mape_pct": 9.04423793624952,
+        "within_3_min_pct": 87.6,
+        "within_5_min_pct": 96.0
+      }
+    ],
+    "test": {
+      "mae": 1.508262789996135,
+      "rmse": 2.1024171284835886,
+      "r2": 0.9894149982515038,
+      "mape_pct": 8.703100162449283,
+      "within_3_min_pct": 86.6,
+      "within_5_min_pct": 97.39999999999999
+    },
+    "baseline_test": {
+      "mae": 6.792498194504571,
+      "rmse": 10.061849622797677,
+      "r2": 0.7575574704372646,
+      "mape_pct": 37.039385539878275,
+      "within_3_min_pct": 33.6,
+      "within_5_min_pct": 58.099999999999994
+    },
+    "interval": {
+      "nominal_pct": 90,
+      "radius": 0.1947517357276441,
+      "test_coverage_pct": 90.8
+    },
+    "ranges": {
+      "trip_distance_km": [
+        0.85,
+        38.0
+      ],
+      "estimated_traffic_signals": [
+        0,
+        38
+      ]
+    }
+  }
+}
